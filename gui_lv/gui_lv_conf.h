@@ -51,6 +51,7 @@ extern "C" {
     #   define MY_DISP_VER_RES              240
     #endif
     // <o> Display buffer size in pixels 
+    // <i> Default: (MY_DISP_HOR_RES * MY_DISP_VER_RES / 10)
 	// <1-273373156>
     #ifndef __BUF_PX_SIZE__
     #   define __BUF_PX_SIZE__              (MY_DISP_HOR_RES * MY_DISP_VER_RES / 10)
@@ -136,6 +137,13 @@ extern "C" {
     // <i> Override this macro in board config when a custom timer is needed.
     #ifndef GUI_LV_GET_REFERENCE_CLOCK_FREQUENCY
     #   define GUI_LV_GET_REFERENCE_CLOCK_FREQUENCY()   1000u 
+    #endif
+
+    // <o> Global timer number
+    // <i> Default Number: 0
+	// <0-5>
+    #ifndef GUI_LV_GLOBAL_TIMER_NUM
+    #   define GUI_LV_GLOBAL_TIMER_NUM                  0
     #endif
 // </h>
 

@@ -184,12 +184,14 @@
                 <file category="header"  attr="config"  version="1.2.0" name="gui_lv_sys_data.h"/>
                 <file category="header"  attr="config"  version="1.2.0" name="gui_lv_scene_id.h"/>
                 <file category="header"  attr="config"  version="1.3.1" name="gui_lv_custom_components.h"/>
+                <file category="header"  attr="config"  version="2.0.0" name="gui_lv_global_timer.h"/>
                 <file category="header"  attr="config"  version="2.0.0" name="platform/gui_lv_user_arch_port.h"/>
-
+                
                 <!-- ================== Framework sources ================== -->
                 <file category="sourceC" attr="config" version="2.0.0" name="gui_lvgl.c"/>
                 <file category="sourceC" attr="config" version="1.2.0" name="gui_lv_sys_data.c"/>
                 <file category="sourceC" attr="config" version="1.2.0" name="gui_lv_custom_components.c"/>
+                <file category="sourceC" attr="config" version="2.0.0" name="gui_lv_global_timer.c"/>
 
             </files>
             <Pre_Include_Global_h>

@@ -30,6 +30,14 @@
 
 #endif
 
+/*---------------------------*
+ * APP layer header includes *
+ *---------------------------*/
+#if !defined(_WIN64)
+
+#endif
+
+
 /*============================ MACROS ========================================*/
 /*============================ MACROFIED FUNCTIONS ===========================*/
 /*============================ TYPES =========================================*/
@@ -152,7 +160,8 @@ void gui_lv_init(void)
     gui_sys_data_init();
     gui_common_style_init();
     gui_all_scene_init();
-    
+    gui_lv_global_timer_init();
+
     /* Load startup scene */
     gui_lv_scene_switch(
         gui_lv_get_startup_scene_id()
