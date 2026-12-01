@@ -30,7 +30,7 @@
 
 #if __GUI_LVGL_WRAPPER_CONF__
 #   include <gui_lv_conf.h>
-#   include <platform/gui_lv_user_arch_port.h>
+#   include <gui_lv_user_arch_port.h>
 #else  
 #   include "gui_lv_conf.h"
 #   include "platform/gui_lv_user_arch_port.h"
@@ -93,38 +93,40 @@ extern "C" {
 /*----------------------------------------------------------------------------*
  * Color                                                                      *
  *----------------------------------------------------------------------------*/ 
-#define COLOR_HEX(_hex)             lv_color_hex(0x##_hex)
-#define rgb(_r, _g, _b)             lv_color_make(_r, _g, _b)
+#define COLOR_HEX(_hex)         lv_color_hex(0x##_hex)
+#define rgb(_r, _g, _b)         lv_color_make(_r, _g, _b)
 
 #if defined(__IS_LVGL_VERSION_8__)
 
 #if LV_COLOR_DEPTH == 1
-	#define RGB(r, g, b)                                            \
-		{.full = ((uint8_t)(((uint16_t)(r) + (uint16_t)(g) + (uint16_t)(b)) / 3 > 128 ? 1 : 0))}
+        #define RGB(r, g, b)                                            \
+            .full = ((uint8_t)(((uint16_t)(r) +                         \
+                                (uint16_t)(g) +                         \
+                                (uint16_t)(b)) / 3 > 128 ? 1 : 0))
 #elif LV_COLOR_DEPTH == 8
-	#define RGB(r, g, b)                                            \
-		{.full = ((uint8_t)(((uint8_t)((r) >> 5) << 5) |            \
-				   ((uint8_t)((g) >> 5) << 2) |                     \
-				   ((uint8_t)((b) >> 6))))}
+        #define RGB(r, g, b)                                            \
+            .full = ((uint8_t)( ((uint8_t)((r) >> 5) << 5) |            \
+                                ((uint8_t)((g) >> 5) << 2) |            \
+                                ((uint8_t)((b) >> 6))))
 #elif LV_COLOR_DEPTH == 16
 	#if LV_COLOR_16_SWAP == 0
-		#define RGB(r, g, b)                                        \
-			.full = ((uint16_t)(((uint16_t)((r) >> 3) << 11) |      \
-						((uint16_t)((g) >> 2) << 5) |               \
-						((uint16_t)((b) >> 3))))
+		#define RGB(r, g, b)                                            \
+			.full = ((uint16_t)(((uint16_t)((r) >> 3) << 11) |          \
+						        ((uint16_t)((g) >> 2) << 5)  |          \
+						        ((uint16_t)((b) >> 3))))
 	#else
-		#define RGB(r, g, b)                                        \
-			.full = ((uint16_t)(((uint16_t)((g) >> 5) << 13) |      \
-						((uint16_t)((r) >> 3) << 8) |               \
-						((uint16_t)((b) >> 3) << 3) |               \
-						((uint16_t)((g) >> 2) & 0x07)))
+		#define RGB(r, g, b)                                            \
+			.full = ((uint16_t)(((uint16_t)((g) >> 5) << 13) |          \
+						        ((uint16_t)((r) >> 3) << 8)  |          \
+						        ((uint16_t)((b) >> 3) << 3)  |          \
+						        ((uint16_t)((g) >> 2) & 0x07)))
 	#endif
 #elif LV_COLOR_DEPTH == 32
-	#define RGB(r, g, b)                                            \
-		.full = ((uint32_t)((uint32_t)(b) |                         \
-					((uint32_t)(g) << 8)  |                         \
-					((uint32_t)(r) << 16) |                         \
-					(0xFFUL << 24)))
+        #define RGB(r, g, b)                                            \
+            .full = ((uint32_t)((uint32_t)(b) |                         \
+                                ((uint32_t)(g) << 8)  |                 \
+                                ((uint32_t)(r) << 16) |                 \
+                                (0xFFUL << 24)))
 #else
 	#error "Unsupported LV_COLOR_DEPTH"
 #endif
@@ -176,42 +178,6 @@ extern "C" {
 #endif
 
 /*----------------------------------------------------------------------------*
- * Pointer / Array NULL Utilities                                             *
- *----------------------------------------------------------------------------*/
-/*!
- * @brief 直接将单个指针置为 NULL
- * @param _ptr 要清空的指针变量
- */
-#define GUI_LV_PTR_SET_NULL(_ptr)                                              \
-    do {                                                                       \
-        (_ptr) = NULL;                                                         \
-    } while (0)
-
-/*!
- * @brief 将指针数组的所有元素批量置为 NULL
- * @param _array 指针数组名
- * @param _num   数组元素个数
- */
-#define GUI_LV_ARRAY_SET_NULL(_array, _num)                                    \
-    do {                                                                       \
-        for (uint8_t i = 0; i < (_num); i++) {                                 \
-            (_array)[i] = NULL;                                                \
-        }                                                                      \
-    } while (0)
-
-/*!
- * @brief 自动计算数组长度，批量置 NULL（最推荐）
- * @param _array 静态数组（必须是数组，不能是纯指针）
- */
-#define GUI_LV_ARRAY_AUTO_SET_NULL(_array)                                     \
-    do {                                                                       \
-        uint8_t i;                                                             \
-        for (i = 0; i < GUI_LV_ARRAY_SIZE(_array); i++) {                      \
-            (_array)[i] = NULL;                                                \
-        }                                                                      \
-    } while (0)
-
-/*----------------------------------------------------------------------------*
  * Font                                                                       *
  *----------------------------------------------------------------------------*/
 #define FONT(_font, _size)          GUI_LV_CONNECT4(&lv_font_, _font, _, _size)
@@ -239,26 +205,26 @@ extern "C" {
 			lv_img_set_src ((_img), (_src));                                   \
             lv_obj_set_size((_img), u32ImgW, u32ImgH);                         \
 		}                                                                      \
-	} while (0)
+	} while(0)
 
 /*----------------------------------------------------------------------------*
  * Timer macro func                                                           *
  *----------------------------------------------------------------------------*/
 #if defined(__IS_LVGL_VERSION_8__)
 #   define GUI_LV_TIMER_SET_USER_DATA(_timer, _data)                           \
-        ((_timer)->user_data = (_data))
+                                    ((_timer)->user_data = (_data))
 #   define GUI_LV_TIMER_GET_USER_DATA(_timer)                                  \
-        ((_timer)->user_data)
+                                    ((_timer)->user_data)
 #   define GUI_LV_TIMER_DELETE(_timer)                                         \
-        lv_timer_del(_timer)
+                                    lv_timer_del(_timer)
 
 #elif defined(__IS_LVGL_VERSION_9__)
 #   define GUI_LV_TIMER_SET_USER_DATA(_timer, _data)                           \
-        lv_timer_set_user_data((_timer), (_data))
+                                    lv_timer_set_user_data((_timer), (_data))
 #   define GUI_LV_TIMER_GET_USER_DATA(_timer)                                  \
-        lv_timer_get_user_data(_timer)
-#   define GUI_LV_TIMER_DELETE(_timer) \
-        lv_timer_delete(_timer)
+                                    lv_timer_get_user_data(_timer)
+#   define GUI_LV_TIMER_DELETE(_timer)                                         \
+                                    lv_timer_delete(_timer)
 #else
 #   error "Unsupported LVGL version"
 #endif
@@ -270,21 +236,21 @@ extern "C" {
 			lv_timer_set_period((_timer), (_period));                          \
 			GUI_LV_TIMER_SET_USER_DATA((_timer), (_user_data));                \
 		}                                                                      \
-	} while (0)
+	} while(0)
 
 #define GUI_LV_TIMER_START(_timer)                                             \
 	do {                                                                       \
 		if ((_timer) != NULL) {                                                \
 			lv_timer_resume((_timer));                                         \
 		}                                                                      \
-	} while (0)
+	} while(0)
 
 #define GUI_LV_TIMER_STOP(_timer)                                              \
 	do {                                                                       \
 		if ((_timer) != NULL) {                                                \
 			lv_timer_pause((_timer));                                          \
 		}                                                                      \
-	} while (0)
+	} while(0)
 
 #define GUI_LV_TIMER_ALL_START(_timer, _number)                                \
 	do {                                                                       \
@@ -293,7 +259,7 @@ extern "C" {
 				lv_timer_resume((_timer)[i]);                                  \
 			}                                                                  \
 		}                                                                      \
-	} while (0)
+	} while(0)
 
 #define GUI_LV_TIMER_ALL_STOP(_timer, _number)                                 \
 	do {                                                                       \
@@ -302,7 +268,7 @@ extern "C" {
 				lv_timer_pause((_timer)[i]);                                   \
 			}                                                                  \
 		}                                                                      \
-	} while (0)
+	} while(0)
 
 #define GUI_LV_TIMER_DESTROY(_timer)                                           \
 	do {                                                                       \
@@ -311,7 +277,7 @@ extern "C" {
 			GUI_LV_TIMER_DELETE((_timer));                                     \
 			(_timer) = NULL;                                                   \
 		}                                                                      \
-	} while (0)
+	} while(0)
 
 /*----------------------------------------------------------------------------*
  * Group macro func                                                           *
@@ -351,28 +317,26 @@ extern "C" {
 #endif
 
 #define GUI_LV_GROUP_FOCUS_NEXT(void)                                          \
-	do {                                                                       \
-        lv_indev_t *ptIndev = LV_SCENE_GROUP_INDEV;                            \
+    do {                                                                       \
         lv_group_t *ptGroup = NULL;                                            \
-        if (ptIndev != NULL) {                                                 \
-            ptGroup = GUI_LV_INDEV_GET_GROUP(ptIndev);                         \
-        }                                                                      \
-        if (ptGroup != NULL) {                                                 \
+        lv_indev_t *ptIndev = LV_SCENE_GROUP_INDEV;                            \
+                                                                               \
+        if ( ptIndev != NULL &&                                                \
+            (ptGroup = GUI_LV_INDEV_GET_GROUP(ptIndev)) != NULL) {             \
             lv_group_focus_next(ptGroup);                                      \
         }                                                                      \
-	} while (0)
+    } while(0)
 
 #define GUI_LV_GROUP_FOCUS_PREV(void)                                          \
-	do {                                                                       \
-        lv_indev_t *ptIndev = LV_SCENE_GROUP_INDEV;                            \
+    do {                                                                       \
         lv_group_t *ptGroup = NULL;                                            \
-        if (ptIndev != NULL) {                                                 \
-            ptGroup = GUI_LV_INDEV_GET_GROUP(ptIndev);                         \
-        }                                                                      \
-        if (ptGroup != NULL) {                                                 \
+        lv_indev_t *ptIndev = LV_SCENE_GROUP_INDEV;                            \
+                                                                               \
+        if ( ptIndev != NULL &&                                                \
+            (ptGroup = GUI_LV_INDEV_GET_GROUP(ptIndev)) != NULL) {             \
             lv_group_focus_prev(ptGroup);                                      \
         }                                                                      \
-	} while (0)
+    } while(0)
 
 #define GUI_LV_INDEV_BIND_GROUP(_group)                                        \
     do {                                                                       \
@@ -382,15 +346,14 @@ extern "C" {
 
 #define GUI_LV_GROUP_GET_FOCUSED_OBJ()                                         \
 	({                                                                         \
-		lv_obj_t *_ptObj = NULL;                                               \
-        lv_indev_t *ptIndev = LV_SCENE_GROUP_INDEV;                            \
+		lv_obj_t   *_ptObj  = NULL;                                            \
         lv_group_t *ptGroup = NULL;                                            \
-        if (ptIndev != NULL) {                                                 \
-            ptGroup = GUI_LV_INDEV_GET_GROUP(ptIndev);                         \
+        lv_indev_t *ptIndev = LV_SCENE_GROUP_INDEV;                            \
+                                                                               \
+        if ( ptIndev != NULL &&                                                \
+            (ptGroup = GUI_LV_INDEV_GET_GROUP(ptIndev)) != NULL) {             \
+            _ptObj = lv_group_get_focused(ptGroup);                            \
         }                                                                      \
-		if (ptIndev != NULL && ptGroup != NULL) {                              \
-			_ptObj = lv_group_get_focused(ptGroup);                            \
-		}                                                                      \
 		_ptObj;                                                                \
 	})
 
@@ -401,7 +364,7 @@ extern "C" {
 			lv_group_del((_group));                                            \
 			(_group) = NULL;                                                   \
 		}                                                                      \
-	} while (0)
+	} while(0)
 
 /*----------------------------------------------------------------------------*
  * MSG macro func                                                             *
@@ -461,7 +424,7 @@ void gui_lv_label_display_event_cb(lv_event_t *e)
                                 (void *)_type);                                \
             lv_msg_subscribe_obj(_msg_id, _obj, (_format));                    \
         }                                                                      \
-    } while (0)
+    } while(0)
 
 #define GUI_LV_MSG_LABEL_UNSUBSCRIBE(_msg_id, _obj)                            \
     do {                                                                       \
@@ -469,12 +432,12 @@ void gui_lv_label_display_event_cb(lv_event_t *e)
             lv_obj_remove_event_cb((_obj), gui_lv_label_display_event_cb);     \
             lv_msg_unsubscribe_obj(_msg_id, _obj);                             \
         }                                                                      \
-    } while (0)
+    } while(0)
 
 #define GUI_LV_MSG_SEND(_msg_id, _payload)                                     \
     do {                                                                       \
         lv_msg_send(_msg_id, _payload);                                        \
-    } while (0)
+    } while(0)
 #endif
 
 
@@ -648,6 +611,43 @@ void gui_lv_label_display_event_cb(lv_event_t *e)
 
             
 /*----------------------------------------------------------------------------*
+ * Pointer / Array NULL Utilities                                             *
+ *----------------------------------------------------------------------------*/
+/*!
+ * @brief Set a single pointer to NULL.
+ * @param _ptr Pointer variable to clear.
+ */
+#define GUI_LV_PTR_SET_NULL(_ptr)                                              \
+            do {                                                               \
+                (_ptr) = NULL;                                                 \
+            } while(0)
+
+/*!
+ * @brief Set all elements in a pointer array to NULL.
+ * @param _array Pointer array to clear.
+ * @param _num   Number of array elements.
+ */
+#define GUI_LV_ARRAY_SET_NULL(_array, _num)                                    \
+            do {                                                               \
+                gui_lv_foreach( typeof((_array)[0]),                           \
+                                (_array),                                      \
+                                (_num),                                        \
+                                GUI_LV_SAFE_NAME(_item) ) {                    \
+                    *GUI_LV_SAFE_NAME(_item) = NULL;                           \
+                }                                                              \
+            } while(0)
+/*!
+ * @brief Automatically determine the array length and set all elements to NULL.
+ * @param _array Array to clear; must be an array, not a pointer.
+ */
+#define GUI_LV_ARRAY_AUTO_SET_NULL(_array)                                     \
+            do {                                                               \
+                gui_lv_foreach((_array)) {                                     \
+                    *_ = NULL;                                                 \
+                }                                                              \
+            } while(0)
+
+/*----------------------------------------------------------------------------*
  * PT Operations                                                              *
  *----------------------------------------------------------------------------*/
 /*
@@ -775,11 +775,11 @@ typedef enum {
  * Periodic PT task                                                           *
  *----------------------------------------------------------------------------*/
 #if defined(_WIN64)
-#   define PLATFORM_ON_WIN64(...)   do { __VA_ARGS__ } while (0);
-#   define PLATFORM_ON_MCU(...)     do { } while (0);
+#   define PLATFORM_ON_WIN64(...)   do { __VA_ARGS__ } while(0);
+#   define PLATFORM_ON_MCU(...)     do { } while(0);
 #else
-#   define PLATFORM_ON_WIN64(...)   do { } while (0);
-#   define PLATFORM_ON_MCU(...)     do { __VA_ARGS__ } while (0);
+#   define PLATFORM_ON_WIN64(...)   do { } while(0);
+#   define PLATFORM_ON_MCU(...)     do { __VA_ARGS__ } while(0);
 #endif
 
 /*----------------------------------------------------------------------------*
@@ -814,28 +814,30 @@ typedef enum {
  * @param __PERIOD_MS  Task period in milliseconds
  */
 #define IMPL_GUI_LV_PERIODIC_PT(__NAME, __PERIOD_MS)                           \
-    static gui_lv_fsm_rt_t __NAME(uint8_t __chIsResetPtTaskState)              \
-    {                                                                          \
-        static uint8_t s_chGuiLvPtTaskState = 0;                               \
-        const uint32_t u32GuiLvPtTaskPeriodMs = (uint32_t)(__PERIOD_MS);       \
+                static gui_lv_fsm_rt_t __NAME(uint8_t __chIsResetPtTaskState)  \
+                {                                                              \
+                    static uint8_t s_chPtTaskState = 0;                        \
+                    const uint32_t wPtTaskPeriodMs = (uint32_t)(__PERIOD_MS);  \
                                                                                \
-        if(__chIsResetPtTaskState)                                             \
-            s_chGuiLvPtTaskState = 0;                                          \
+                    if (__chIsResetPtTaskState) {                              \
+                        s_chPtTaskState = 0;                                   \
+                    }                                                          \
                                                                                \
-        GUI_LV_PT_BEGIN(s_chGuiLvPtTaskState);                                 \
-        while (1) {                                                            \
+                    GUI_LV_PT_BEGIN(s_chPtTaskState);                          \
+                    while (1) {                                                \
+
 
 #define GUI_LV_PT_TASK_SKIP()                                                  \
-            goto gui_lv_pt_task_next_cycle
+                        goto gui_lv_pt_task_next_cycle
+
 
 #define END_IMPL_GUI_LV_PERIODIC_PT(__NAME)                                    \
 gui_lv_pt_task_next_cycle:                                                     \
-            GUI_LV_PT_DELAY_MS(u32GuiLvPtTaskPeriodMs);                        \
-        }                                                                      \
-        GUI_LV_PT_END();                                                       \
-        return gui_lv_fsm_rt_cpl;                                              \
-    }
-
+                        GUI_LV_PT_DELAY_MS(wPtTaskPeriodMs);                   \
+                    }                                                          \
+                    GUI_LV_PT_END();                                           \
+                    return gui_lv_fsm_rt_cpl;                                  \
+                }
 
 
 /*============================ PROTOTYPES ====================================*/

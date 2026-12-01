@@ -62,7 +62,7 @@ typedef enum {
  * @brief Switch screen with animation
  */
 typedef const struct {
-    uint32_t           wAnimTime;           //!< time of the animation   
+    uint32_t           wAnimTime;           //!< time of the animation
     uint32_t           wAnimDelay;          //!< delay before the transition
     lv_scr_load_anim_t eLoadAnim;           //!< type of the animation (see lv_scr_load_anim_t)
 } gui_lv_switch_anim_mode_t;
@@ -72,10 +72,10 @@ typedef const struct {
  * @brief Extended scene data structure
  */
 typedef struct {
-    uint8_t      chGroupNum;                //!< Number of groups in the scene  
-    uint8_t      chTimerNum;                //!< Number of timers in the scene  
-    lv_group_t **ptGroup;                   //!< Pointer to scene's group array 
-    lv_timer_t **ptTimer;                   //!< Pointer to scene's timer array 
+    uint8_t      chGroupNum;                //!< Number of groups in the scene
+    uint8_t      chTimerNum;                //!< Number of timers in the scene
+    lv_group_t **ptGroup;                   //!< Pointer to scene's group array
+    lv_timer_t **ptTimer;                   //!< Pointer to scene's timer array
 } gui_lv_extend_t;
 
 
@@ -84,16 +84,16 @@ typedef struct {
  */
 typedef struct {
 
-    gui_lv_scene_id_t  eSceneId;            //!< Scene identifier            
-    gui_lv_extend_t   *ptExtend;            //!< Extended scene data 
+    gui_lv_scene_id_t  eSceneId;            //!< Scene identifier
+    gui_lv_extend_t   *ptExtend;            //!< Extended scene data
 
-    void (*pfnDraw  )(lv_obj_t *ptRoot);    //!< Scene init callback         
-    void (*pfnLoad  )(lv_obj_t *ptRoot);    //!< Scene load callback         
-    void (*pfnBind  )(void);                //!< Scene bind callback         
-    void (*pfnDepose)(void);                //!< Scene destroy callback   
+    void (*pfnDraw  )(lv_obj_t *ptRoot);    //!< Scene init callback
+    void (*pfnLoad  )(lv_obj_t *ptRoot);    //!< Scene load callback
+    void (*pfnBind  )(void);                //!< Scene bind callback
+    void (*pfnDepose)(void);                //!< Scene destroy callback
     
 GUI_LV_PRIVATE(
-    emb_list_t         tSceneNode;          //!< Scene list node    
+    emb_list_t         tSceneNode;          //!< Scene list node
     uint8_t           *pchFocusIndex;       //!< Focus index array pointer
     bool               bIsRestoreFocus;     //!< Focus restore enabled flag
     bool               bIsInitExtend;       //!< Extended data initialized flag
@@ -104,7 +104,7 @@ GUI_LV_PRIVATE(
 
 /*============================ GLOBAL VARIABLES ==============================*/
 
-extern 
+extern
 gui_lv_switch_anim_mode_t GUI_LV_SWITCH_MODE_OVER_LEFT;
 
 extern
@@ -204,7 +204,7 @@ void gui_lv_scene_switch(gui_lv_scene_id_t eId);
  * @param[in] eAnimMode the animation mode
  */
 extern
-void gui_lv_scene_switch_with_anim(gui_lv_scene_id_t eId, 
+void gui_lv_scene_switch_with_anim(gui_lv_scene_id_t eId,
                                    gui_lv_switch_anim_mode_t eAnimMode);
 
 
@@ -240,6 +240,7 @@ gui_lv_scene_id_t gui_lv_get_scene_id(void);
  * 
  * @param[in] eId the scene id of the target scene
  */
+extern
 void gui_lv_scene_focus_restore_enable(gui_lv_scene_id_t eId);
 
 /**
@@ -247,7 +248,8 @@ void gui_lv_scene_focus_restore_enable(gui_lv_scene_id_t eId);
  * 
  * @param[in] eId the scene id of the target scene
  */
-void gui_lv_scene_focus_restore_disable(gui_lv_scene_id_t eId);                                      
+extern
+void gui_lv_scene_focus_restore_disable(gui_lv_scene_id_t eId);
 
 /**
  * @brief Check if focus restore is enabled for a scene
@@ -256,6 +258,7 @@ void gui_lv_scene_focus_restore_disable(gui_lv_scene_id_t eId);
  * @return true : focus restore is enabled
  *         false: focus restore is disabled
  */
+extern
 bool gui_lv_scene_is_focus_restore(gui_lv_scene_id_t eId);
 
 /**
@@ -264,6 +267,7 @@ bool gui_lv_scene_is_focus_restore(gui_lv_scene_id_t eId);
  * @param[in] eId the scene id of the target scene
  * @param[in] eMode navigate/edit
  */
+extern
 void gui_lv_scene_set_mode(gui_lv_scene_id_t eId, gui_lv_mode_e eMode);
 
 /**
@@ -272,6 +276,7 @@ void gui_lv_scene_set_mode(gui_lv_scene_id_t eId, gui_lv_mode_e eMode);
  * @param[in] eId the scene id of the target scene
  * @return the mode of the scene
  */
+extern
 gui_lv_mode_e gui_lv_scene_get_mode(gui_lv_scene_id_t eId);
 
 /*============================ IMPLEMENTATION ================================*/

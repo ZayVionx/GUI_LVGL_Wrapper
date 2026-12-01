@@ -155,7 +155,7 @@ static gui_lv_scene_t s_tScenePools[GUI_LV_SCENE_MAX];
 static inline lv_obj_t *__gui_lv_create_container_root(void);
 
 static void __gui_lv_scene_list_pop_stack (gui_lv_switch_anim_mode_t eAnimMode);
-static void __gui_lv_scene_list_push_stack(gui_lv_scene_id_t         eTargetId, 
+static void __gui_lv_scene_list_push_stack(gui_lv_scene_id_t         eTargetId,
                                            gui_lv_switch_anim_mode_t eAnimMode);
 
 static void __gui_lv_extend_create   (gui_lv_extend_t *ptExtend);

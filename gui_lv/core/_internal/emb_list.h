@@ -31,18 +31,11 @@ extern "C" {
 #endif
 
 /*============================ BASIC TYPES ===================================*/
-/* 用于偏移计算的无符号整型，避免依赖 size_t */
 typedef unsigned long emb_size_t;
 
 /*============================ MACROS ========================================*/
-/**
- * @brief  计算成员在结构体中的偏移量（类似标准 offsetof）
- */
 #define emb_offsetof(TYPE, MEMBER)  ((emb_size_t)&(((TYPE *)0)->MEMBER))
 
-/**
- * @brief  基础节点校验，保证 prev/next 指针非空。
- */
 #define EMB_LIST_CHECK_NODE(node)                                              \
     do {                                                                       \
         GUI_LV_ASSERT((node) != NULL);                                         \
@@ -52,61 +45,49 @@ typedef unsigned long emb_size_t;
 
 /*============================ TYPEOF SUPPORT ================================*/
 #if defined(__cplusplus)
-#define EMB_TYPEOF(expr) decltype(expr)
+#   define EMB_TYPEOF(expr) decltype(expr)
 #elif defined(__GNUC__) || defined(__clang__)
-#define EMB_TYPEOF(expr) __typeof__(expr)
+#   define EMB_TYPEOF(expr) __typeof__(expr)
 #else
-#define EMB_TYPEOF(expr) typeof(expr)
+#   define EMB_TYPEOF(expr) typeof(expr)
 #endif
 
-/**
- * @brief  根据成员指针获取外层结构体指针（与 Linux container_of 类似）
- *         同时借助 typeof/decltype 做静态类型校验。
- */
+
 #if defined(__GNUC__) || defined(__clang__)
-#define emb_container_of(ptr, type, member)                                    \
+#   define emb_container_of(ptr, type, member)                                 \
     __extension__ ({                                                           \
         const EMB_TYPEOF(((type *)0)->member) *__emb_mptr = (ptr);             \
         (type *)((char *)__emb_mptr - emb_offsetof(type, member));             \
     })
 #else
-#define emb_container_of(ptr, type, member)                                    \
-    ((type *)((char *)(ptr) - emb_offsetof(type, member)))
+#   define emb_container_of(ptr, type, member)      ((type *)((char *)(ptr) - emb_offsetof(type, member)))
 #endif
 
 /**
- * @brief  根据成员指针获取外层结构体指针（兼容旧接口名）。
+ * @brief  Obtain the pointer to the outer structure from the member pointer (compatible with the old interface name).
  */
-#define EMB_LIST_ENTRY(ptr, type, member)  emb_container_of(ptr, type, member)
+#define EMB_LIST_ENTRY(ptr, type, member)           emb_container_of(ptr, type, member)
 
 /**
- * @brief  获取链表中的第一个/最后一个节点对应的外层结构体。
+ * @brief  Obtain the outer structure body corresponding to the first or last node in the linked list.
  */
-#define emb_list_first_entry(head, type, member)                               \
-    EMB_LIST_ENTRY((head)->next, type, member)
-
-#define emb_list_last_entry(head, type, member)                                \
-    EMB_LIST_ENTRY((head)->prev, type, member)
+#define emb_list_first_entry(head, type, member)    EMB_LIST_ENTRY((head)->next, type, member)
+#define emb_list_last_entry(head, type, member)     EMB_LIST_ENTRY((head)->prev, type, member)
 
 #define emb_list_first_entry_or_null(head, type, member)                       \
-    (emb_list_is_empty(head) ? NULL : emb_list_first_entry(head, type, member))
+                            (emb_list_is_empty(head)    ? NULL 
+                                                        : emb_list_first_entry(head, type, member))
 
-/**
- * @brief  通过 typeof 自动推导类型的 next/prev 助手。
- */
-#define emb_list_next_entry(pos, member)                                       \
-    emb_container_of((pos)->member.next, EMB_TYPEOF(*(pos)), member)
-
-#define emb_list_prev_entry(pos, member)                                       \
-    emb_container_of((pos)->member.prev, EMB_TYPEOF(*(pos)), member)
+#define emb_list_next_entry(pos, member)            emb_container_of((pos)->member.next, EMB_TYPEOF(*(pos)), member)
+#define emb_list_prev_entry(pos, member)            emb_container_of((pos)->member.prev, EMB_TYPEOF(*(pos)), member)
 
 /*============================ TYPES =========================================*/
 /**
- * @brief 内嵌循环双向链表节点类型
+ * @brief Embedded loop doubly linked list node type
  */
 typedef struct emb_list_t {
-    struct emb_list_t *prev;   /* 指向上一个节点 */
-    struct emb_list_t *next;   /* 指向下一个节点 */
+    struct emb_list_t *prev;   /* Pointer to the previous node */
+    struct emb_list_t *next;   /* Pointer to the next node     */
 } emb_list_t;
 
 /*============================ PROTOTYPES ====================================*/
@@ -292,10 +273,10 @@ void emb_list_replace(emb_list_t *old_list, emb_list_t *new_list)
 /*============================ ITERATION HELPERS =============================*/
 
 /**
- * @brief  遍历链表
+ * @brief  Traverse the linked list
  *
- * @param[in,out] pos   遍历时用于保存当前位置的指针（类型为 emb_list_t *）
- * @param[in]     head  链表头
+ * @param[in,out] pos   pointer to store the current position (type: emb_list_t *)
+ * @param[in]     head  list head
  */
 #define emb_list_for_each(pos, head)                                           \
     for ((pos) = (head)->next; (pos) != (head); (pos) = (pos)->next)
