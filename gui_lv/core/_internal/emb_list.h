@@ -75,7 +75,7 @@ typedef unsigned long emb_size_t;
 #define emb_list_last_entry(head, type, member)     EMB_LIST_ENTRY((head)->prev, type, member)
 
 #define emb_list_first_entry_or_null(head, type, member)                       \
-                            (emb_list_is_empty(head)    ? NULL 
+                            (emb_list_is_empty(head)    ? NULL                 \
                                                         : emb_list_first_entry(head, type, member))
 
 #define emb_list_next_entry(pos, member)            emb_container_of((pos)->member.next, EMB_TYPEOF(*(pos)), member)
